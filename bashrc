@@ -79,6 +79,9 @@ export GO_ROOTDIR="$HOME/.local/share/go"
 # .scripts — above Homebrew
 _path_prepend "$HOME/.scripts"
 
+# Orca CLI (`orca`, `orca-ide`) — must beat /usr/bin/orca (GNOME screen reader)
+[[ -d "$HOME/.orca/cli/bin" ]] && _path_prepend "$HOME/.orca/cli/bin"
+
 # .asdf shims — above .scripts
 _path_prepend "$HOME/.asdf/shims"
 

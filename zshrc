@@ -128,6 +128,9 @@ typeset -gU path PATH
 # .scripts — above Homebrew
 path=("$HOME/.scripts" $path)
 
+# Orca CLI (`orca`, `orca-ide`) — must beat /usr/bin/orca (GNOME screen reader)
+[[ -d "$HOME/.orca/cli/bin" ]] && path=("$HOME/.orca/cli/bin" $path)
+
 # .asdf shims — above .scripts
 path=("$HOME/.asdf/shims" $path)
 
