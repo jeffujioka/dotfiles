@@ -226,6 +226,8 @@ alias rc='remote-code'
 alias rcl='remote-code --local'
 alias omp='VISUAL=omp-rc EDITOR= omp'
 
+alias ofo='orca file open'
+
 alias now='date +"%T"'
 alias timestamp='date +%Y%m%d_%H%M%S'
 alias path='echo $PATH'
