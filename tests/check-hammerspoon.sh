@@ -23,10 +23,12 @@ if [ -z "$HS" ] || ! "$HS" -A -q -t 5 -c '1' >/dev/null 2>&1; then
   exit 0
 fi
 
-out=$("$HS" -A -q -t 5 "$REPO_ROOT/tests/hammerspoon/secure_input_watch_test.lua" "$REPO_ROOT" 2>&1)
-if [ "$out" = "ok" ]; then
-  pass "secure_input_watch decision logic"
-else
-  fail "secure_input_watch decision logic: $out"
-  exit 1
-fi
+for name in secure_input_watch battery_refresh_rate; do
+  out=$("$HS" -A -q -t 5 "$REPO_ROOT/tests/hammerspoon/${name}_test.lua" "$REPO_ROOT" 2>&1)
+  if [ "$out" = "ok" ]; then
+    pass "$name decision logic"
+  else
+    fail "$name decision logic: $out"
+    exit 1
+  fi
+done
