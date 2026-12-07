@@ -558,6 +558,8 @@ install_deps="1"
 no_sudo_install=""
 no_backups="1"
 install_all=""
+# coder dotfiles / CI run this with no TTY: do not prompt, assume yes
+[ -t 0 ] || install_all="--yes"
 
 usage() {
   cat <<EOF
