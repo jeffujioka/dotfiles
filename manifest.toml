@@ -296,6 +296,9 @@ type = "script-install"
 url = "https://terminal-browser.sh/install"
 creates = "terminal-browser"
 platform = "linux"
+# The vendor's built-in setup prompts "[Y/n]"; skip it and answer yes ourselves.
+env = 'TERMINAL_BROWSER_SKIP_SETUP=1'
+post_install = 'yes | "$HOME/.local/bin/terminal-browser" setup || true'
 
 [[symlinks]]
 source = "bashrc"
