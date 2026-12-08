@@ -53,9 +53,22 @@ strip_ext_name() {
   echo "$base"
 }
 
+# Homebrew git reads $(brew --prefix)/etc/gitconfig as its --system config and
+# fails (repo init, git config --system) while it is missing. Include the distro
+# file so the git-lfs filters in /etc/gitconfig still apply.
+ensure_brew_gitconfig() {
+  local gitconfig
+  gitconfig="$(brew --prefix)/etc/gitconfig"
+  [ -s "$gitconfig" ] && return 0
+  mkdir -p "$(dirname "$gitconfig")"
+  printf '[include]\n\tpath = /etc/gitconfig\n' >"$gitconfig"
+  echo "Created $gitconfig (includes /etc/gitconfig)."
+}
+
 install_linux_brew() {
   if command -v brew &>/dev/null; then
     echo "Homebrew already installed at $(brew --prefix)."
+    ensure_brew_gitconfig
     return 0
   fi
   echo "Installing Homebrew to $HOME/.homebrew..."
@@ -69,6 +82,7 @@ install_linux_brew() {
   eval "$("$HOME/.homebrew/bin/brew" shellenv)"
   brew update --force --quiet
   chmod -R go-w "$(brew --prefix)/share/zsh" 2>/dev/null || true
+  ensure_brew_gitconfig
   echo "Homebrew installed to $HOME/.homebrew."
 }
 
