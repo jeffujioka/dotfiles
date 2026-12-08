@@ -352,6 +352,11 @@ target = "~/.shellcheckrc"
 source = "config/shfmt/editorconfig"
 target = "~/.editorconfig"
 
+# Hunk reads ~/.config/hunk/config.toml (XDG_CONFIG_HOME wins when set).
+[[symlinks]]
+source = "config/hunk/config.toml"
+target = "~/.config/hunk/config.toml"
+
 [[symlinks]]
 source = "config/fzf.zsh"
 target = "~/.config/fzf/fzf.zsh"
