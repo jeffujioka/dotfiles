@@ -33,7 +33,6 @@ deps/
 .sass-cache/
 __pycache__/
 _build/
-build/
 dist/
 bin/
 
