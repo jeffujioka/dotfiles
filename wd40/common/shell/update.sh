@@ -1,5 +1,5 @@
 #!/bin/env bash
-# wd40: upd - update brew, Claude Code, OpenChamber, litellm, skills, plugins, and zsh completions, then restart zsh (--no-restart to skip)
+# wd40: upd - update brew, Claude Code, litellm, skills, plugins, and zsh completions, then restart zsh (--no-restart to skip)
 # wd40: zcomp_update - regenerate zsh completion scripts for installed CLIs and rebuild the dump, then restart zsh (--no-restart to skip)
 # wd40: skills_install_or_update - install missing and update my agent skills (global, every agent)
 # wd40: plugins_install_or_update - install missing and update my claude and omp plugins and marketplaces
@@ -256,7 +256,6 @@ upd() {
       ;;
   esac
   local _cmds=("brew update" "brew upgrade -y" "claude --update")
-  command -v openchamber >/dev/null && _cmds+=("openchamber update")
   command -v uv >/dev/null && uv tool list 2>/dev/null | grep -q '^litellm ' && _cmds+=("uv tool upgrade litellm")
   _cmds+=(
     "asdf-update --weekly"
@@ -291,7 +290,6 @@ alias ccupd="claude --update"
 alias bupd="brew update && brew upgrade -y"
 alias sk="DISABLE_TELEMETRY=1 npx --yes skills@latest"
 alias yupd="DISABLE_TELEMETRY=1 npx --yes skills@latest update -g -y"
-alias opupd="openchamber update"
 alias litellmupdate="uv tool upgrade litellm"
 alias ccuap="claude_update_all_plugins"
 alias zupd="zcomp_update"
