@@ -370,11 +370,6 @@ target = "~/.config/television/cable/*"
 type = "glob"
 
 [[symlinks]]
-source = "config/ascii-art-goku.txt"
-target = "~/.config/ascii-art-goku.txt"
-backup = false
-
-[[symlinks]]
 source = "gitignore"
 target = "~/.gitignore"
 
