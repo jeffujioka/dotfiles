@@ -172,26 +172,20 @@ _quiet_banner=0
 if [[ -o interactive ]]; then
 	((_quiet_banner)) || ! command -v senna &>/dev/null || senna banner
 
-	((_quiet_banner)) || echo "setting up..."
-
 	if command -v starship &>/dev/null; then
-		((_quiet_banner)) || echo "   starship"
 		export STARSHIP_CONFIG="${XDG_CONFIG_HOME}/starship/config.toml"
 		eval "$(starship init zsh)"
 	fi
 
 	if [[ -L "${XDG_CONFIG_HOME}/fzf/fzf.zsh" || -f "${XDG_CONFIG_HOME}/fzf/fzf.zsh" ]]; then
-		((_quiet_banner)) || echo "   fzf"
 		source "${XDG_CONFIG_HOME}/fzf/fzf.zsh"
 	fi
 
 	if command -v tv &>/dev/null; then
-		((_quiet_banner)) || echo "   television"
 		eval "$(tv init zsh)"
 	fi
 
 	if command -v zoxide &>/dev/null; then
-		((_quiet_banner)) || echo "  󰆤 zoxide"
 		eval "$(zoxide init --cmd cd zsh)"
 	fi
 fi

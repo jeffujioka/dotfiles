@@ -205,27 +205,21 @@ fi
 
 command -v senna &>/dev/null && senna banner
 
-echo "setting up..."
-
 if command -v starship &>/dev/null; then
-  echo "   starship"
   export STARSHIP_CONFIG="${XDG_CONFIG_HOME}/starship/config.toml"
   eval "$(starship init bash)"
 fi
 
 if [[ -L "${XDG_CONFIG_HOME}/fzf/fzf.bash" || -f "${XDG_CONFIG_HOME}/fzf/fzf.bash" ]]; then
-  echo "   fzf"
   # shellcheck disable=SC1091  # linked from the repo's config/fzf.bash at install time; ShellCheck cannot resolve the link
   source "${XDG_CONFIG_HOME}/fzf/fzf.bash"
 fi
 
 if command -v tv &>/dev/null; then
-  echo "   television"
   eval "$(tv init bash)"
 fi
 
 if command -v zoxide &>/dev/null; then
-  echo "  󰆤 zoxide"
   eval "$(zoxide init --cmd cd bash)"
 fi
 
