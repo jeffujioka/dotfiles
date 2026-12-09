@@ -203,7 +203,7 @@ else
   trap '_title_debug' DEBUG
 fi
 
-cat "${XDG_CONFIG_HOME}/ascii-art-goku.txt" 2>/dev/null
+command -v senna &>/dev/null && senna banner
 
 echo "setting up..."
 

@@ -170,7 +170,7 @@ _quiet_banner=0
 [[ ${$(ps -o comm= -p $PPID 2>/dev/null):t} == (omp|opencode|claude|codex) ]] && _quiet_banner=1
 
 if [[ -o interactive ]]; then
-	((_quiet_banner)) || cat ~/.config/ascii-art-goku.txt
+	((_quiet_banner)) || ! command -v senna &>/dev/null || senna banner
 
 	((_quiet_banner)) || echo "setting up..."
 
